@@ -29,7 +29,48 @@ model Pack {
   description String
   clients    Client[]  // 1 Pack → plusieurs Clients
 }
+model FactureClient  {
+  id             String                    @id @default(auto()) @map("_id") @db.ObjectId
+  numFacture     Int                       @unique 
+  IdIncrement    Int                       @unique
+  referance      String                    @unique
+  clientId       String                    @db.ObjectId
+  client         Client                    @relation(fields: [clientId], references: [id])
+  totalPriceHT   Float?
+  totalDiscount  Float?
+  totalPriceNet  Float?
+  totalTva       Float?
+  timbreFiscal   Float?     @default(1)
+  totalPriceTTC  Float
+  hasInvoice     Boolean
+  date           DateTime
+  attechement    String?
+  details        DetailFactureClient[]  
+  createdAt      DateTime                  @default(now()) 
+  updatedAt      DateTime                  @updatedAt  
+}
 
+model DetailFactureClient {
+  id                    String                    @id @default(auto()) @map("_id") @db.ObjectId
+  productId             String                    @db.ObjectId
+  product               String                   
+  factureId             String                    @db.ObjectId
+  facture               FactureClient             @relation(fields: [factureId], references: [id])
+
+  basePrice             Float
+  unitPrice             Float
+  quantity              Int
+  unityQuantityId       String                    @db.ObjectId
+  unityQuantity         String              
+  discount              Float
+  totalDiscount         Float
+  tva                   Float
+  totalTva              Float
+  totalPriceHT          Float
+
+  createdAt             DateTime                  @default(now()) 
+  updatedAt             DateTime                  @updatedAt  
+}
 
 model Client {
   id      String @id @default(auto()) @map("_id") @db.ObjectId
@@ -42,5 +83,6 @@ model Client {
 
   packId  String @db.ObjectId
   pack    Pack   @relation(fields: [packId], references: [id], onDelete: Cascade)
+  factures      FactureClient[]   
 }
 
