@@ -1,0 +1,63 @@
+.facture-inputs {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    width: fit-content;
+    width: 288px !important;
+}
+
+.facture-inputs input {
+    padding: 8px 12px;
+    text-align: center;
+    border: none;
+    border-right: 1px solid #ccc;
+    background: #f3f4f6;
+}
+
+.facture-inputs input:last-child {
+    border-right: none;
+    background: white;
+}
+
+.file-upload-section {
+  .input-group {
+    .form-control {
+      &::-webkit-file-upload-button {
+        display: none;
+      }
+      &::file-selector-button {
+        display: none;
+      }
+    }
+  }
+
+  small {
+    display: block;
+    margin-top: 0.5rem;
+  }
+}
+
+.current-attachment {
+    padding: 12px;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+
+    .attachment-name {
+        color: #495057;
+        font-size: 0.875rem;
+        word-break: break-all;
+    }
+
+    i.bx-file {
+        font-size: 1.25rem;
+        color: #6c757d;
+    }
+
+    .btn-outline-primary,
+    .btn-outline-danger {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+}

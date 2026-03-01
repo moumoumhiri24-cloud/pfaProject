@@ -15,7 +15,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import type  { Response } from 'express';
 
-@UseGuards(AuthGuard("jwt"))
+
 @Controller('facture-client')
 export class FactureClientController {
   constructor(

@@ -1,0 +1,33 @@
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <!-- <h5 class="mb-0 card-title">Image</h5> -->
+        <a class="fw-medium">
+            <input [disabled]="img_uri.length === limitImgNumber"  capture="environment"  accept="image/*" multiple (change)="photoTake($event)" type="file"
+                class="form-control" id="inputGroupFile01">
+            <!-- <button type="file"  class="btn btn-outline-primary">Parcourir l'image</button> -->
+
+            <small class="text-light fw-semibold">Vous n'avez que {{limitImgNumber}} images à télécharger </small>
+        </a>
+
+    </div>
+    @if (img_uri.length === 0) {
+    <div class="card-body img d-flex justify-content-center align-items-center">
+        <i class="bi bi-image" style="font-size: 4rem; color: #ccc;"></i>
+    </div>
+    }
+    @if (img_uri.length > 0) {
+    <div class="card-body img d-flex justify-content-start align-items-center flex-wrap">
+        @for (item of img_uri; track $index) {
+        <div class="col-md-6 col-lg-4 mb-3 mt-1">
+            <div class="card h-100 me-3 img-container">
+                <img class="card-img-top upload-img" [src]="item" alt="Card image cap">
+                <div class="overlay" (click)="deleteImg(item)">
+                    <i class="bi bi-trash delete-icon"></i>
+                </div>
+
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>

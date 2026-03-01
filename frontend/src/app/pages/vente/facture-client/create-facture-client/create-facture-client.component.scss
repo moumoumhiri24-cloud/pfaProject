@@ -1,0 +1,22 @@
+
+.facture-inputs {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    width: fit-content;
+    width: 288px !important;
+}
+
+.facture-inputs input {
+    padding: 8px 12px;
+    text-align: center;
+    border: none;
+    border-right: 1px solid #ccc;
+    background: #f3f4f6;
+}
+
+.facture-inputs input:last-child {
+    border-right: none;
+    background: white;
+}

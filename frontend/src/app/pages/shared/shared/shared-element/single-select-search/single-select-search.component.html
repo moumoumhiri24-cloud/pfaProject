@@ -1,0 +1,68 @@
+
+  @if (mode==="create") {
+  <mat-form-field  *ngIf="open">
+    <mat-select [formControl]="dataCtrl" [placeholder]="placeholder" (ngModelChange)="getValue($event)"   #singleSelect>
+      <mat-option>
+        <ngx-mat-select-search [formControl]="dataFilterCtrl"
+        placeholderLabel="Recherche..." 
+        noEntriesFoundLabel="'Données non trouvées'"
+        ></ngx-mat-select-search>
+      </mat-option>
+
+      <div *ngIf="open" >
+        <mat-option *ngFor="let data of filteredBanks | async" [value]="data"  >
+          {{data.name}}
+        </mat-option>
+      </div>
+ 
+
+    </mat-select>
+  </mat-form-field>
+     <ul  *ngIf="dataCtrl.hasError('required') && dataCtrl.touched" class="parsley-errors-list filled mt-1">
+        <li class="parsley-required">
+          * Ce champ est requis
+        </li>
+      </ul>
+  
+
+  <div *ngIf="!open" class="spinner-in-container mt-3 mb-3 "  >
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+}@else if(mode==="update"){
+  <mat-form-field *ngIf="open">
+
+    <mat-select [formControl]="dataCtrl" [placeholder]="placeholder" (ngModelChange)="getValue($event)" #singleSelect>
+      <mat-option>
+        <ngx-mat-select-search
+          [formControl]="dataFilterCtrl"
+          placeholderLabel="Recherche..."
+          noEntriesFoundLabel="Données non trouvées"
+        ></ngx-mat-select-search>
+      </mat-option>
+      <div *ngIf="open">
+
+        <mat-option
+          *ngFor="let data of filteredBanks | async"
+          [value]="data"
+         
+        >
+          {{ data.name }}
+        </mat-option>
+      </div>
+    </mat-select>
+  </mat-form-field>
+ 
+     <ul  *ngIf="dataCtrl.hasError('required') && dataCtrl.touched" class="parsley-errors-list filled mt-1">
+        <li class="parsley-required">
+          * Ce champ est requis
+        </li>
+      </ul>
+  
+  <div *ngIf="!open" class="spinner-in-container mt-3 mb-3 "  >
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+}

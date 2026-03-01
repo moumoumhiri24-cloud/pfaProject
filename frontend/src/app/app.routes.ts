@@ -6,6 +6,8 @@ import { ClientComponent } from './pages/client/client.component';
 import { AddClientComponent } from './pages/add-client/add-client.component';
 import { EditClientComponent } from './pages/edit-client/edit-client.component';
 import { SinginComponent } from './pages/auth/auth/singin/singin.component';
+import { FactureClientComponent } from './pages/vente/facture-client/facture-client.component';
+import { CreateFactureClientComponent } from './pages/vente/facture-client/create-facture-client/create-facture-client.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'signin', pathMatch: 'full' },
@@ -18,6 +20,8 @@ export const routes: Routes = [
   { path: 'editClient/:id', component: EditClientComponent },
   { path: 'signin', component: SinginComponent },
 
+  { path: 'facture-client', component: FactureClientComponent },
+  { path: 'vente/facture-client/create-facture-client', component: CreateFactureClientComponent },
 
 
 ];

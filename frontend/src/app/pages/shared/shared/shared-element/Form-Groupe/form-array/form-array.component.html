@@ -1,0 +1,36 @@
+<form [formGroup]="myForm" >
+    <div formArrayName="items">
+      <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="input-group">
+        <div class="col-md-11">
+
+        
+        <input 
+          formControlName="value" 
+          placeholder="Enter value" 
+          class="form-control"
+          [ngClass]="{'is-invalid': item.get('value')?.invalid && item.get('value')?.touched}"
+        />
+
+        </div>
+        <div class="col-md-1">
+            <button type="button" class="btn btn-danger" (click)="removeItem(i)">
+                <i class='bx bx-minus-circle'></i>
+              </button>
+        
+        </div>
+  
+   
+        <ul  *ngIf="item.get('value')?.hasError('required') && item.get('value')?.touched" class="parsley-errors-list filled mt-1">
+            <li class="parsley-required">
+              * This field is required.
+            </li>
+          </ul>
+      </div>
+    </div>
+  
+    <button type="button" class="btn btn-success mt-2" (click)="addItem()">
+      <i class='bx bx-plus-circle'></i> Add
+    </button>
+  
+  </form>
+  

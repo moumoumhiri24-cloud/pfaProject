@@ -1,0 +1,149 @@
+@if (open) {
+
+
+<form [formGroup]="invoiceForm">
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Nom du produit</th>
+                    <th>P.U (HT)</th>
+                    <th>Quantité</th>
+                    <th>Remise (%)</th>
+                    <th>TVA (%)</th>
+                    <th>Total Hors Taxe</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody formArrayName="details">
+                <tr *ngFor="let item of details.controls; let i = index" [formGroupName]="i">
+                    <td class="product-cell">
+                        @if(getValueSelected(i)) {
+                        <div class="input-group input-group-merge">
+                            <input readonly (click)="unSelect(i)" style="cursor: pointer;" [value]="getValueSelected(i)"
+                                type="text" id="code" class="form-control" placeholder="Code produit"
+                                aria-label="Code produit">
+                        </div>
+                        } @else {
+                        <app-single-select-search [placeholder]="placeholder" [required]="true"
+                            (messageEvent)="receiveMessage($event, i)" [dataShared]="products" [mode]="'create'">
+                        </app-single-select-search>
+                        }
+                        @if (item.get('componentId')?.touched && item.get('componentId')?.hasError('required')) {
+                        <div class="invalid-feedback d-block">
+                            * Le produit est requis
+                        </div>
+                        }
+                    </td>
+                    <td class="price-cell">
+                        <input type="number" formControlName="unitPrice" class="form-control" placeholder="Prix Unitaire" readonly>
+                        @if (item.get('unitPrice')?.touched && item.get('unitPrice')?.hasError('required')) {
+                        <div class="invalid-feedback d-block">
+                            * P.U est requis
+                        </div>
+                        }
+                        @if (item.get('unitPrice')?.touched && item.get('unitPrice')?.hasError('min')) {
+                        <div class="invalid-feedback d-block">
+                            * P.U doit être positif
+                        </div>
+                        }
+                    </td>
+                    <td class="quantity-cell">
+                        <div class="input-group">
+                            <input 
+                                type="number" 
+                                formControlName="quantity" 
+                                class="form-control" 
+                                min="1"
+                                placeholder="Quantité">
+                            <span class="input-group-text cursor-pointer">Qte</span>
+                        </div>
+                        @if (item.get('quantity')?.touched && item.get('quantity')?.hasError('required')) {
+                        <div class="invalid-feedback d-block">
+                            * Qte est requis
+                        </div>
+                        }
+                        @if (item.get('quantity')?.touched && item.get('quantity')?.hasError('min')) {
+                        <div class="invalid-feedback d-block">
+                            * Qte doit être supérieure à 0
+                        </div>
+                        }
+                    </td>
+                    <td class="discount-cell">
+                        <input type="number" formControlName="discount" class="form-control" placeholder="Remise">
+                        @if (item.get('discount')?.touched && item.get('discount')?.hasError('min')) {
+                        <div class="invalid-feedback d-block">
+                            * Remise doit être positive
+                        </div>
+                        }
+                    </td>
+                    <td class="tva-cell">
+                        <select class="form-control" formControlName="tva" (change)="onTvaChange($event, i)">
+                            <option [value]="0">0%</option>
+                            <option [value]="0.07">7%</option>
+                            <option [value]="0.13">13%</option>
+                            <option [value]="0.19">19%</option>
+                        </select>
+                        @if (item.get('tva')?.touched && item.get('tva')?.hasError('required')) {
+                        <div class="invalid-feedback d-block">
+                            * TVA est requis
+                        </div>
+                        }
+                    </td>
+                    <td class="total-cell">
+                        <input class="form-control" [value]="calculateLineTotal(item)" disabled>
+                    </td>
+                    <td class="action-cell text-center">
+                        <button class="btn btn-danger btn-sm" (click)="removeProduct(i)" type="button">
+                            <i class="bx bx-minus-circle"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button class="btn btn-success mb-4 mt-2" type="button" (click)="addProduct(lengthFormArray() - 1)">
+        <i class="bx bx-plus-circle"></i> Ajouter une ligne
+    </button>
+
+    <!-- Résumé -->
+    <div class="table-responsive">
+        <table class="table table-bordered summary-table">
+            <tbody>
+                <tr>
+                    <th>Sous-total HT</th>
+                    <td>{{ totals.subtotal | number:'1.2-2' }} TND</td>
+                </tr>
+                <tr>
+                    <th>Total Remise</th>
+                    <td>{{ totals.totalDiscount | number:'1.2-2' }} TND</td>
+                </tr>
+                <tr class="table-success fw-bold">
+                    <th>Net Commerciale</th>
+                    <td>{{ totals.netCommercial | number:'1.2-2' }} TND</td>
+                </tr>
+                <tr>
+                    <th>TVA </th>
+                    <td>{{ totals.tax | number:'1.2-2' }} TND</td>
+                </tr>
+                <tr>
+                    <th>Timbre Fiscal</th>
+                    <td>{{ totals.timbreFiscal | number:'1.2-2' }} TND</td>
+                </tr>
+                <tr class="table-success fw-bold">
+                    <th>Total TTC</th>
+                    <td>{{ totals.totalTTC | number:'1.2-2' }} TND</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</form>
+}@else {
+<div class="spinner-in-container mt-3 mb-3">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+}

@@ -1,0 +1,50 @@
+<div class="col-md-12">
+  <div class="card">
+    <div class="card-body demo-vertical-spacing demo-only-element">
+      <h5 class="card-header p-1">Filters</h5>
+      <form [formGroup]="filterForm">
+        <div class="row justify-content-end">
+          @for (field of fields; track $index) {
+          <div class="{{field.class}}">
+            @switch (field.type) {
+            @case ('text') {
+            <div class="input-group input-group-merge">
+              <span class="input-group-text"><i [class]="field.icon"></i></span>
+              <input [formControlName]="field.name" type="text" class="form-control"
+                [placeholder]="field.placeholder" />
+            </div>
+            }
+            @case ('number') {
+            <div class="input-group input-group-merge">
+              <span class="input-group-text"><i [class]="field.icon"></i></span>
+              <input [formControlName]="field.name" type="number" class="form-control"
+                [placeholder]="field.placeholder" />
+            </div>
+            }
+            @case ('select') {
+            <select [formControlName]="field.name" class="form-select">
+              <option value="" disabled selected>Sélection option</option>
+
+              <option *ngFor="let opt of field.options" [value]="opt.value" [disabled]="opt.value === ''">
+                {{ opt.label }}
+              </option>
+            </select>
+            }
+            }
+
+          </div>
+          }
+          <!-- Buttons -->
+          <div class="col-md-4">
+            <div class="demo-inline-spacing">
+              <button type="button" class="btn btn-primary w-100" [disabled]="isFilterDisabled()"
+                (click)="onFilter()">Valider</button>
+              <button type="button" class="btn btn-outline-danger w-100" (click)="resetFilter()">Réinitialiser</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
